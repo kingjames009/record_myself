@@ -119,6 +119,17 @@ class ProblemCard extends StatelessWidget {
                 : '还没设「今天最重要的一件事」',
             style: theme.textTheme.bodySmall,
           ),
+          if (stats.habitSummary.twoMinuteCount > 0 ||
+              stats.habitSummary.urgeCount > 0 ||
+              stats.habitSummary.environmentTotal > 0)
+            Text(
+              '启动 ${stats.habitSummary.twoMinuteCount} 次 · '
+              '冲动 ${stats.habitSummary.urgeCount} 次 · '
+              '环境 ${stats.habitSummary.environmentCompleted}/'
+              '${stats.habitSummary.environmentTotal} · '
+              '身份票 ${stats.habitSummary.votes}',
+              style: theme.textTheme.bodySmall,
+            ),
         ],
       ),
     );

@@ -5,6 +5,7 @@ from typing import Literal
 from pydantic import BaseModel, Field
 
 from app.schemas.plan import DailyPlanOut, PlanSummary
+from app.schemas.habit import HabitSummary
 
 
 class CategoryStat(BaseModel):
@@ -153,6 +154,7 @@ class PeriodStats(BaseModel):
     categories: list[CategoryStat]
     missing_duration_count: int
     plan_summary: PlanSummary = Field(default_factory=PlanSummary)
+    habit_summary: HabitSummary = Field(default_factory=HabitSummary)
 
 
 class WeekStats(BaseModel):

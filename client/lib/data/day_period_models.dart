@@ -1,3 +1,5 @@
+import 'habit_models.dart';
+
 class CategoryStat {
   const CategoryStat({
     required this.category,
@@ -370,6 +372,7 @@ class PeriodStats {
     required this.previous, required this.behaviors,
     this.categories = const [], this.missingDurationCount = 0,
     this.planSummary = const PlanSummary(),
+    this.habitSummary = const HabitSummary(),
   });
   final String type;
   final DateTime anchor;
@@ -383,6 +386,7 @@ class PeriodStats {
   final List<CategoryStat> categories;
   final int missingDurationCount;
   final PlanSummary planSummary;
+  final HabitSummary habitSummary;
 
   factory PeriodStats.fromJson(Map<String, dynamic> json) => PeriodStats(
         type: json['type'] as String,
@@ -403,5 +407,8 @@ class PeriodStats {
         planSummary: json['plan_summary'] == null
             ? const PlanSummary()
             : PlanSummary.fromJson(json['plan_summary'] as Map<String, dynamic>),
+        habitSummary: json['habit_summary'] == null
+            ? const HabitSummary()
+            : HabitSummary.fromJson(json['habit_summary'] as Map<String, dynamic>),
       );
 }

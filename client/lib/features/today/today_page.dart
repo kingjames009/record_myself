@@ -9,6 +9,7 @@ import '../../state/providers.dart';
 import '../day/day_time.dart';
 import '../day/day_view.dart';
 import 'composer.dart';
+import 'habit_home_card.dart';
 import 'plan_card.dart';
 import 'quick_fill_sheet.dart';
 
@@ -67,9 +68,9 @@ class _TodayPageState extends ConsumerState<TodayPage> {
   Widget build(BuildContext context) {
     final day = ref.watch(dayViewProvider(_key));
     ref.listen(dayViewProvider(_key), (previous, next) {
-      // Scroll to the newest record only when the first page of data arrives.
-      // Later reloads (send/reparse) focus or scroll explicitly.
-      if (next.hasValue && previous?.hasValue != true) _scrollToBottom();
+      // First load shows the habit/identity header at the top, not the
+      // oldest-visible timeline; later sends still focus/scroll explicitly.
+      if (next.hasValue && previous?.hasValue != true) _scrollToTop();
       if (next.hasError && next.hasValue && !next.isLoading) {
         _showRefreshFailed();
       }
@@ -88,7 +89,13 @@ class _TodayPageState extends ConsumerState<TodayPage> {
           onReparse: _reparse,
           controller: _scrollController,
           focusPeriod: _focusPeriod,
-          header: PlanCard(date: _key.date, plan: view.plan),
+          header: Column(
+            children: [
+              HabitHomeCard(date: _key.date),
+              const SizedBox(height: 12),
+              PlanCard(date: _key.date, plan: view.plan),
+            ],
+          ),
         ),
       );
     }
@@ -273,6 +280,15 @@ class _TodayPageState extends ConsumerState<TodayPage> {
       if (date != today) dates.add(date);
     }
     return dates.toList();
+  }
+
+  void _scrollToTop() {
+    if (!_scrollController.hasClients) return;
+    _scrollController.animateTo(
+      0,
+      duration: const Duration(milliseconds: 200),
+      curve: Curves.easeOut,
+    );
   }
 
   void _scrollToBottom() {

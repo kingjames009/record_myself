@@ -23,6 +23,8 @@ async def update_me(
 ) -> User:
     if payload.timezone is not None:
         user.timezone = payload.timezone
+    if "identity_statement" in payload.model_fields_set:
+        user.identity_statement = payload.identity_statement
     if "day_window_start" in payload.model_fields_set:
         user.day_window_start = payload.day_window_start
         user.day_window_end = payload.day_window_end

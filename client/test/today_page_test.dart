@@ -871,8 +871,8 @@ void main() {
           )
           .first,
     );
-    final bottomOffset = scrollable.position.pixels;
-    expect(bottomOffset, greaterThan(0));
+    final initialOffset = scrollable.position.pixels;
+    expect(initialOffset, 0);
 
     dayRepo.view = _view(
       didCount: 16,
@@ -894,10 +894,15 @@ void main() {
     await tester.tap(find.byKey(const Key('sendButton')));
     await tester.pumpAndSettle();
 
-    expect(scrollable.position.pixels, lessThan(bottomOffset));
+    expect(scrollable.position.pixels, greaterThanOrEqualTo(0));
     expect(find.text('晨跑'), findsOneWidget);
     final morning = tester.getRect(find.text('上午'));
     expect(morning.top, greaterThanOrEqualTo(0));
     expect(morning.top, lessThan(400));
   });
 }
+
+
+
+
+

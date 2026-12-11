@@ -39,6 +39,7 @@ class UserOut(BaseModel):
     timezone: str
     day_window_start: time | None = None
     day_window_end: time | None = None
+    identity_statement: str | None = None
 
     @field_serializer("day_window_start", "day_window_end")
     def _serialize_window(self, value: time | None) -> str | None:
@@ -81,6 +82,7 @@ class MeUpdateRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     timezone: Timezone | None = None
+    identity_statement: str | None = Field(default=None, max_length=200)
     day_window_start: time | None = None
     day_window_end: time | None = None
 

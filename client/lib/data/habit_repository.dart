@@ -1,0 +1,73 @@
+import 'api_client.dart';
+import 'habit_models.dart';
+
+abstract class HabitRepository {
+  Future<HabitOverview> overview(DateTime date);
+  Future<void> logHabit(
+    String habitId, {
+    required String status,
+    int? minutes,
+  });
+  Future<void> logUrge({
+    required String trigger,
+    required String action,
+    required bool resisted,
+  });
+  Future<void> checkEnvironment(String itemId, {required bool done});
+  Future<void> updateIdentity(String statement);
+}
+
+class HttpHabitRepository implements HabitRepository {
+  HttpHabitRepository(this._api);
+
+  final ApiClient _api;
+
+  @override
+  Future<HabitOverview> overview(DateTime date) async {
+    final json = await _api.get(
+      '/api/v1/habits/overview',
+      query: {'date': date.toIso8601String().substring(0, 10)},
+    );
+    return HabitOverview.fromJson(json);
+  }
+
+  @override
+  Future<void> logHabit(
+    String habitId, {
+    required String status,
+    int? minutes,
+  }) async {
+    await _api.post(
+      '/api/v1/habits/$habitId/log',
+      data: {'status': status, 'minutes': minutes},
+    );
+  }
+
+  @override
+  Future<void> logUrge({
+    required String trigger,
+    required String action,
+    required bool resisted,
+  }) async {
+    await _api.post(
+      '/api/v1/habits/urges',
+      data: {'trigger': trigger, 'action': action, 'resisted': resisted},
+    );
+  }
+
+  @override
+  Future<void> checkEnvironment(String itemId, {required bool done}) async {
+    await _api.put(
+      '/api/v1/habits/environment/$itemId',
+      data: {'done': done},
+    );
+  }
+
+  @override
+  Future<void> updateIdentity(String statement) async {
+    await _api.patch(
+      '/api/v1/me',
+      data: {'identity_statement': statement},
+    );
+  }
+}

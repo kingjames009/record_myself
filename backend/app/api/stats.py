@@ -20,6 +20,7 @@ from app.schemas.stats import (
     WeekStats,
 )
 from app.services import entries as entry_service
+from app.services import habits as habit_service
 from app.services import plans as plan_service
 from app.services import stats
 
@@ -231,6 +232,9 @@ async def period_stats(
     plan_summary = await plan_service.summarize_plans(
         session, user, start_date, end_date
     )
+    habit_summary = await habit_service.summary(
+        session, user, start_date, end_date
+    )
 
     return PeriodStats(
         type=period_type,
@@ -245,4 +249,5 @@ async def period_stats(
         categories=stats.category_totals(current),
         missing_duration_count=stats.missing_duration_count(current),
         plan_summary=plan_summary,
+        habit_summary=habit_summary,
     )

@@ -16,3 +16,4 @@ class User(IdMixin, TimestampMixin, Base):
     last_login_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     day_window_start: Mapped[time | None] = mapped_column(Time)
     day_window_end: Mapped[time | None] = mapped_column(Time)
+    identity_statement: Mapped[str | None] = mapped_column(String(200))

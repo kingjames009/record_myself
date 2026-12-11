@@ -1,0 +1,104 @@
+from datetime import date
+import uuid
+
+from fastapi import APIRouter, Depends, Query
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.api.deps import api_error, get_current_user
+from app.db import get_session
+from app.models.user import User
+from app.schemas.habit import (
+    EnvironmentCheckIn,
+    HabitCreate,
+    HabitLogIn,
+    HabitOut,
+    HabitOverviewOut,
+    HabitUpdate,
+    UrgeLogIn,
+)
+from app.services import habits as habit_service
+
+router = APIRouter(prefix="/habits", tags=["habits"])
+
+
+def _to_out(habit) -> HabitOut:
+    return HabitOut(
+        id=habit.id,
+        name=habit.name,
+        kind=habit.kind,
+        cue=habit.cue,
+        two_minute_version=habit.two_minute_version,
+        stack_after=habit.stack_after,
+        mantra=habit.mantra,
+        active=habit.active,
+    )
+
+
+@router.get("/overview", response_model=HabitOverviewOut)
+async def get_overview(
+    day: date | None = Query(default=None, alias="date"),
+    user: User = Depends(get_current_user),
+    session: AsyncSession = Depends(get_session),
+) -> HabitOverviewOut:
+    return await habit_service.overview(session, user, day)
+
+
+@router.post("", response_model=HabitOut, status_code=201)
+async def create_habit(
+    payload: HabitCreate,
+    user: User = Depends(get_current_user),
+    session: AsyncSession = Depends(get_session),
+) -> HabitOut:
+    habit = await habit_service.create_habit(session, user, payload)
+    return _to_out(habit)
+
+
+@router.patch("/{habit_id}", response_model=HabitOut)
+async def update_habit(
+    habit_id: uuid.UUID,
+    payload: HabitUpdate,
+    user: User = Depends(get_current_user),
+    session: AsyncSession = Depends(get_session),
+) -> HabitOut:
+    habit = await habit_service.update_habit(session, user, habit_id, payload)
+    if habit is None:
+        raise api_error(404, "NOT_FOUND", "习惯不存在")
+    return _to_out(habit)
+
+
+@router.post("/{habit_id}/log")
+async def log_habit(
+    habit_id: uuid.UUID,
+    payload: HabitLogIn,
+    user: User = Depends(get_current_user),
+    session: AsyncSession = Depends(get_session),
+):
+    log = await habit_service.log_habit(session, user, habit_id, payload)
+    if log is None:
+        raise api_error(404, "NOT_FOUND", "习惯不存在")
+    return {"status": "ok", "log_id": str(log.id)}
+
+
+@router.post("/urges", status_code=201)
+async def log_urge(
+    payload: UrgeLogIn,
+    user: User = Depends(get_current_user),
+    session: AsyncSession = Depends(get_session),
+):
+    urge = await habit_service.log_urge(session, user, payload)
+    return {"status": "ok", "urge_id": str(urge.id)}
+
+
+@router.put("/environment/{item_id}")
+async def check_environment(
+    item_id: uuid.UUID,
+    payload: EnvironmentCheckIn,
+    user: User = Depends(get_current_user),
+    session: AsyncSession = Depends(get_session),
+):
+    item = await habit_service.check_environment(
+        session, user, item_id, payload.done
+    )
+    if item is None:
+        raise api_error(404, "NOT_FOUND", "环境项不存在")
+    return {"status": "ok", "item_id": str(item.id), "done": payload.done}

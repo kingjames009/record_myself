@@ -7,6 +7,8 @@ import '../data/auth_repository.dart';
 import '../data/day_period_models.dart';
 import '../data/day_period_repository.dart';
 import '../data/entries_repository.dart';
+import '../data/habit_models.dart';
+import '../data/habit_repository.dart';
 import '../data/models.dart';
 import '../data/plan_repository.dart';
 import '../data/settings_repository.dart';
@@ -50,6 +52,15 @@ final activitiesRepositoryProvider = Provider<ActivitiesRepository>((ref) {
 
 final settingsRepositoryProvider = Provider<SettingsRepository>((ref) {
   return HttpSettingsRepository(ref.watch(apiClientProvider));
+});
+
+final habitRepositoryProvider = Provider<HabitRepository>((ref) {
+  return HttpHabitRepository(ref.watch(apiClientProvider));
+});
+
+final habitOverviewProvider =
+    FutureProvider.autoDispose.family<HabitOverview, DayKey>((ref, key) {
+  return ref.watch(habitRepositoryProvider).overview(key.date);
 });
 
 /// Date-only family key for [dayViewProvider].

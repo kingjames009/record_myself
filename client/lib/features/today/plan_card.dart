@@ -173,7 +173,7 @@ class _PlanCardState extends ConsumerState<PlanCard> {
             Row(
               children: [
                 Text(
-                  '今天最重要的一件事',
+                  '今天只做两分钟，做哪件？',
                   style: theme.textTheme.labelLarge?.copyWith(
                     color: theme.colorScheme.primary,
                   ),
@@ -191,7 +191,7 @@ class _PlanCardState extends ConsumerState<PlanCard> {
                     controller: _titleController,
                     maxLength: 120,
                     decoration: const InputDecoration(
-                      hintText: '只写一件，具体到能开始',
+                      hintText: '只写一件，两分钟能开始',
                       counterText: '',
                     ),
                     textInputAction: TextInputAction.next,
@@ -205,7 +205,7 @@ class _PlanCardState extends ConsumerState<PlanCard> {
                           controller: _minutesController,
                           keyboardType: TextInputType.number,
                           decoration: const InputDecoration(
-                            hintText: '预计分钟',
+                            hintText: '想做多久（可选）',
                             isDense: true,
                           ),
                         ),

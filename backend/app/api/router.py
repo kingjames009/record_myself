@@ -5,6 +5,7 @@ from app.api import (
     auth,
     entries,
     export,
+    habits,
     me,
     plans,
     sessions,
@@ -20,5 +21,6 @@ api_router.include_router(export.router)
 api_router.include_router(entries.router)
 api_router.include_router(activities.router)
 api_router.include_router(plans.router)
+api_router.include_router(habits.router)
 api_router.include_router(stats.router)
 api_router.include_router(summaries.router)
