@@ -1,0 +1,78 @@
+{"text": "今天早上起床没有玩手机", "expect_kind": "did_not", "expect_keyword": "没玩手机"}
+{"text": "没去健身", "expect_kind": "did_not", "expect_keyword": "健身|力量训练|练腿"}
+{"text": "忍住没点外卖", "expect_kind": "did_not", "expect_keyword": "外卖"}
+{"text": "没熬夜，十一点就睡了", "expect_kind": "did_not", "expect_keyword": "熬夜"}
+{"text": "戒了烟第三天", "expect_kind": "did_not", "expect_keyword": "抽烟|吸烟"}
+{"text": "今天没出门，在家待了一天", "expect_kind": "did_not", "expect_keyword": "出门"}
+{"text": "今天没下雨", "expect_kind": null, "expect_keyword": null}
+{"text": "刚锻炼了30分钟，散步为主，偶尔跑了几步", "expect_kind": "did", "expect_keyword": "散步"}
+{"text": "练了腿和背", "expect_kind": "did", "expect_keyword": "健身|力量训练|练腿"}
+{"text": "上午开会两小时，下午跑步5公里", "expect_kind": "did", "expect_keyword": "开会|电话会"}
+{"text": "先散步30分钟，又慢跑10分钟", "expect_kind": "did", "expect_keyword": "散步"}
+{"text": "中午跟同事吃饭，聊了会儿项目", "expect_kind": "did", "expect_keyword": "吃饭"}
+{"text": "看了一天剧，没干正事", "expect_kind": "did", "expect_keyword": "看剧|刷视频|追剧", "expect_category": "休息娱乐"}
+{"text": "晚上陪孩子写作业", "expect_kind": "did", "expect_keyword": "作业"}
+{"text": "读了三章《原则》", "expect_kind": "did", "expect_keyword": "读书|读|原则"}
+{"text": "写了半小时代码，修了个bug", "expect_kind": "did", "expect_keyword": "代码"}
+{"text": "开了两小时会，有点累", "expect_kind": "did", "expect_keyword": "开会|电话会"}
+{"text": "跑了五公里，感觉不错", "expect_kind": "did", "expect_keyword": "跑步"}
+{"text": "去健身房练腿", "expect_kind": "did", "expect_keyword": "健身|力量训练|练腿"}
+{"text": "早上六点起床", "expect_kind": "did", "expect_keyword": "起床"}
+{"text": "没吃早饭", "expect_kind": "did_not", "expect_keyword": "早饭"}
+{"text": "午饭吃得太撑", "expect_kind": "did", "expect_keyword": "午饭"}
+{"text": "下午喝了杯咖啡", "expect_kind": "did", "expect_keyword": "咖啡"}
+{"text": "晚上十点还在加班", "expect_kind": "did", "expect_keyword": "加班"}
+{"text": "刷了一小时短视频", "expect_kind": "did", "expect_keyword": "刷视频|刷短视频|短视频|刷手机"}
+{"text": "今天没刷短视频", "expect_kind": "did_not", "expect_keyword": "刷视频|刷短视频|短视频|刷手机"}
+{"text": "打了两个小时游戏", "expect_kind": "did", "expect_keyword": "游戏"}
+{"text": "忍住没打游戏", "expect_kind": "did_not", "expect_keyword": "游戏"}
+{"text": "跟客户开了个电话会", "expect_kind": "did", "expect_keyword": "开会|电话会"}
+{"text": "整理了一下房间", "expect_kind": "did", "expect_keyword": "整理"}
+{"text": "洗了衣服", "expect_kind": "did", "expect_keyword": "洗衣服"}
+{"text": "明天要去跑步", "expect_kind": null, "expect_keyword": null}
+{"text": "周末打算去爬山", "expect_kind": null, "expect_keyword": null}
+{"text": "准备下周开始学英语", "expect_kind": null, "expect_keyword": null}
+{"text": "今天天气不错", "expect_kind": null, "expect_keyword": null}
+{"text": "昨天下午去看了牙医", "expect_kind": "did", "expect_keyword": "牙医"}
+{"text": "上周三跟朋友喝了酒", "expect_kind": "did", "expect_keyword": "喝酒"}
+{"text": "前天下雨没去跑步", "expect_kind": "did_not", "expect_keyword": "跑步"}
+{"text": "今早起床后直接洗漱，没碰手机", "expect_kind": "did_not", "expect_keyword": "玩手机"}
+{"text": "开会时一直在走神", "expect_kind": "did", "expect_keyword": "开会|电话会"}
+{"text": "午休睡了二十分钟", "expect_kind": "did", "expect_keyword": "午休"}
+{"text": "晚上做了顿饭", "expect_kind": "did", "expect_keyword": "做饭"}
+{"text": "没做饭，点了外卖", "expect_kind": "did_not", "expect_keyword": "做饭"}
+{"text": "坚持早起第10天", "expect_kind": "did", "expect_keyword": "早起"}
+{"text": "今天走了12000步", "expect_kind": "did", "expect_keyword": "走路"}
+{"text": "读完了半本书", "expect_kind": "did", "expect_keyword": "读书|读|原则"}
+{"text": "没读书，刷手机到两点", "expect_kind": "did_not", "expect_keyword": "读书|读|原则"}
+{"text": "陪爸妈吃了晚饭", "expect_kind": "did", "expect_keyword": "晚饭"}
+{"text": "没陪孩子，一直在忙工作", "expect_kind": "did_not", "expect_keyword": "陪孩子"}
+{"text": "情绪有点低落，什么也没干", "expect_kind": "did_not", "expect_keyword": "做事|没干"}
+{"text": "刷了半小时短视频", "expect_kind": "did", "expect_keyword": "刷视频|刷短视频"}
+{"text": "看了会儿视频", "expect_kind": "did", "expect_keyword": "刷视频"}
+{"text": "看了半小时机器学习课程", "expect_kind": "did", "expect_keyword": "看学习视频|学习视频"}
+{"text": "看了一节教学视频", "expect_kind": "did", "expect_keyword": "看学习视频|学习视频"}
+{"text": "玩了一小时手机", "expect_kind": "did", "expect_keyword": "玩手机"}
+{"text": "今天没刷视频", "expect_kind": "did_not", "expect_keyword": "刷视频"}
+{"text": "到6:40的时候锻炼了一个小时，包括呃跑步。走路", "expect_kind": "did", "expect_keyword": "锻炼", "expect_category": "运动", "expect_duration": 60}
+{"text": "快走慢跑加骑行花了一个小时", "expect_kind": "did", "expect_keyword": "快走|骑行", "expect_category": "运动", "expect_duration": 60}
+{"text": "壶铃锻炼10分钟", "expect_kind": "did", "expect_keyword": "壶铃", "expect_category": "运动", "expect_duration": 10}
+{"text": "早起锻炼30分钟", "expect_kind": "did", "expect_keyword": "锻炼", "expect_category": "运动", "expect_duration": 30}
+{"text": "看了半小时短视频", "expect_kind": "did", "expect_keyword": "短视频", "expect_category": "休息娱乐", "expect_duration": 30}
+{"text": "看短视频76分钟", "expect_kind": "did", "expect_keyword": "短视频", "expect_category": "休息娱乐", "expect_duration": 76}
+{"text": "起床到现在又看了一个小时的短视频", "expect_kind": "did", "expect_keyword": "短视频", "expect_category": "休息娱乐", "expect_duration": 60}
+{"text": "今晚又看了好几个小时的短视频", "expect_kind": "did", "expect_keyword": "短视频", "expect_category": "休息娱乐", "expect_no_duration": true}
+{"text": "看了20分钟大模型应用开发相关内容", "expect_kind": "did", "expect_keyword": "大模型", "expect_category": "学习", "expect_duration": 20}
+{"text": "大模型学习了一个多小时", "expect_kind": "did", "expect_keyword": "大模型", "expect_category": "学习"}
+{"text": "路上听了《鬼谷子》", "expect_kind": "did", "expect_keyword": "鬼谷子", "expect_category": "学习", "expect_no_duration": true}
+{"text": "炒股30分钟", "expect_kind": "did", "expect_keyword": "炒股", "expect_category": "其他", "expect_duration": 30}
+{"text": "刚写完了一个记录自己日常的app", "expect_kind": "did", "expect_keyword": "app", "expect_category": "工作", "expect_no_duration": true}
+{"text": "检查身体，下次做冠脉CT和血管造影", "expect_kind": "did", "expect_keyword": "检查身体", "expect_category": "健康", "expect_no_duration": true}
+{"text": "又看了20分钟国际新闻", "expect_kind": "did", "expect_keyword": "新闻", "expect_category": "休息娱乐", "expect_duration": 20}
+{"text": "用壶铃锻炼了20分钟，然后嗯做了30个壶铃摇摆，40个就是壶铃想前往后摆", "expect_kind": "did", "expect_keyword": "壶铃", "expect_category": "运动", "expect_duration": 20}
+{"text": "又操作了25分钟", "context": ["学习《动手学深度学习》40分钟"], "expect_kind": "did", "expect_keyword": "深度学习", "expect_category": "学习", "expect_duration": 25}
+{"text": "又看了25分钟", "context": ["看抖音20分钟"], "expect_kind": "did", "expect_keyword": "视频|抖音", "expect_category": "休息娱乐", "expect_duration": 25}
+{"text": "又学了半小时", "context": ["学习《动手学深度学习》40分钟"], "expect_kind": "did", "expect_keyword": "深度学习", "expect_category": "学习", "expect_duration": 30}
+{"text": "还是继续那个", "context": ["看抖音20分钟"], "expect_kind": "did", "expect_keyword": "视频|抖音", "expect_category": "休息娱乐", "expect_no_duration": true}
+{"text": "接着操作了20分钟", "context": ["跟着深度学习书操作60分钟"], "expect_kind": "did", "expect_keyword": "深度学习", "expect_category": "学习", "expect_duration": 20}
+{"text": "又看了25分钟", "context": ["学习《动手学深度学习》40分钟"], "expect_kind": "did", "expect_keyword": "视频", "expect_category": "休息娱乐", "expect_duration": 25}

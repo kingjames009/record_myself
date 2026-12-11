@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.env
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Flutter / Dart
+client/.dart_tool/
+client/build/
+client/dist/
+client/.flutter-plugins*
+client/ios/Pods/
+client/android/.gradle/
+*.apk
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+.playwright-mcp/
+
+# Local data
+*.log
+
+# Private chat transcripts (may contain API keys)
+docs/chat-history*.md
+
+# Deployment artifacts
+deploy/backups/

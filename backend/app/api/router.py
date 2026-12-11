@@ -1,0 +1,24 @@
+from fastapi import APIRouter
+
+from app.api import (
+    activities,
+    auth,
+    entries,
+    export,
+    me,
+    plans,
+    sessions,
+    stats,
+    summaries,
+)
+
+api_router = APIRouter()
+api_router.include_router(auth.router)
+api_router.include_router(me.router)
+api_router.include_router(sessions.router)
+api_router.include_router(export.router)
+api_router.include_router(entries.router)
+api_router.include_router(activities.router)
+api_router.include_router(plans.router)
+api_router.include_router(stats.router)
+api_router.include_router(summaries.router)

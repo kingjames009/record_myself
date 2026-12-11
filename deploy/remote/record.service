@@ -1,0 +1,14 @@
+[Unit]
+Description=Record Myself FastAPI
+After=network.target postgresql.service
+
+[Service]
+User=ubuntu
+WorkingDirectory=/opt/record_myself
+EnvironmentFile=/opt/record_myself/.env
+ExecStart=/opt/record_myself/venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

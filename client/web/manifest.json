@@ -1,0 +1,35 @@
+{
+    "name": "记一下",
+    "short_name": "记一下",
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#1F6A5D",
+    "theme_color": "#1F6A5D",
+    "description": "一句话记录，自动整理成日/周/月统计。",
+    "orientation": "portrait-primary",
+    "prefer_related_applications": false,
+    "icons": [
+        {
+            "src": "icons/Icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-maskable-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "icons/Icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ]
+}
