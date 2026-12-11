@@ -34,6 +34,44 @@
   <link rel="manifest" href="manifest.json">
 </head>
 <body>
+  <div id="boot-status">正在加载界面…</div>
+  <style>
+    #boot-status {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fafafa;
+      color: #667;
+      font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      z-index: 9999;
+      padding: 24px;
+      text-align: center;
+    }
+  </style>
+  <script>
+    (function () {
+      var el = document.getElementById('boot-status');
+      window.addEventListener('flutter-first-frame', function () {
+        el.style.display = 'none';
+      });
+      window.addEventListener('error', function (event) {
+        el.textContent = '启动失败：' + (event.message || '资源加载错误');
+        el.style.color = '#b00020';
+      }, true);
+      window.addEventListener('unhandledrejection', function (event) {
+        var reason = event.reason;
+        el.textContent = '启动失败：' + (reason && reason.message ? reason.message : String(reason));
+        el.style.color = '#b00020';
+      });
+      setTimeout(function () {
+        if (el.style.display !== 'none' && el.textContent === '正在加载界面…') {
+          el.textContent = '加载较慢，正在准备渲染引擎…';
+        }
+      }, 5000);
+    })();
+  </script>
   <!--
     You can customize the "flutter_bootstrap.js" script.
     This is useful to provide a custom configuration to the Flutter loader
