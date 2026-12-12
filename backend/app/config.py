@@ -24,6 +24,7 @@ class Settings(BaseSettings):
     rate_limit_auth_per_minute: int = 10
     rate_limit_entries_per_minute: int = 30
     rate_limit_summaries_per_minute: int = 10
+    rate_limit_usage_per_minute: int = 60
     trusted_proxies: str = ""  # 逗号分隔的 IP 或 CIDR，例如 "127.0.0.1,172.16.0.0/12"
 
     @field_validator("jwt_secret")

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../data/api_client.dart';
 import '../../data/habit_models.dart';
@@ -55,8 +56,14 @@ class HabitHomeCard extends ConsumerWidget {
     DayKey key,
   ) {
     final theme = Theme.of(context);
-    final goodHabits = data.habits.where((item) => item.kind == 'good').toList();
-    final done = data.environment.where((item) => item.done).length;
+    final scene = _sceneForNow();
+    final sceneHabits = data.habits
+        .where((item) => item.kind == 'good' && item.scene == scene)
+        .toList();
+    final goodHabits = sceneHabits.isNotEmpty
+        ? sceneHabits
+        : data.habits.where((item) => item.kind == 'good').toList();
+    final done = data.environment.where((item) => item.configured).length;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -86,9 +93,32 @@ class HabitHomeCard extends ConsumerWidget {
           '冲动 ${data.urgeCount} 次',
           style: theme.textTheme.bodySmall,
         ),
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                data.todayUsage.synced
+                    ? '今天短视频 ${data.todayUsage.shortVideoMinutes} 分钟 · '
+                        '解锁 ${data.todayUsage.unlockCount} 次'
+                    : '今天还没同步',
+                style: theme.textTheme.bodySmall,
+              ),
+            ),
+            TextButton(
+              key: const Key('syncUsageButton'),
+              onPressed: () => _syncUsage(context, ref, key),
+              child: const Text('同步'),
+            ),
+            TextButton(
+              key: const Key('openUsageButton'),
+              onPressed: () => context.go('/usage'),
+              child: const Text('使用数据'),
+            ),
+          ],
+        ),
         const Divider(height: 18),
         Text(
-          '下班仪式',
+          _sceneTitle(scene),
           style: theme.textTheme.labelLarge?.copyWith(
             color: theme.colorScheme.primary,
           ),
@@ -96,10 +126,10 @@ class HabitHomeCard extends ConsumerWidget {
         if (goodHabits.isEmpty)
           const Padding(
             padding: EdgeInsets.symmetric(vertical: 6),
-            child: Text('还没有好习惯'),
+            child: Text('这个场景还没有习惯'),
           )
         else
-          for (final habit in goodHabits.take(3))
+          for (final habit in goodHabits.take(1))
             Padding(
               padding: const EdgeInsets.only(top: 4),
               child: Row(
@@ -161,8 +191,8 @@ class HabitHomeCard extends ConsumerWidget {
                 contentPadding: EdgeInsets.zero,
                 controlAffinity: ListTileControlAffinity.leading,
                 title: Text(item.label, style: const TextStyle(fontSize: 12.5)),
-                value: item.done,
-                onChanged: (value) => _toggleEnvironment(
+                value: item.configured,
+                onChanged: (value) => _configureEnvironment(
                   context,
                   ref,
                   item.id,
@@ -198,17 +228,59 @@ class HabitHomeCard extends ConsumerWidget {
     if (changed == true) ref.invalidate(habitOverviewProvider(key));
   }
 
-  Future<void> _toggleEnvironment(
+  String _sceneForNow() {
+    final hour = DateTime.now().hour;
+    if ((hour >= 9 && hour < 12) || (hour >= 14 && hour < 18)) {
+      return 'work_block';
+    }
+    if (hour >= 12 && hour < 14) return 'lunch';
+    if (hour >= 18 && hour < 22) return 'commute_home';
+    return 'before_sleep';
+  }
+
+  String _sceneTitle(String scene) => switch (scene) {
+        'work_block' => '工作时段',
+        'lunch' => '午休',
+        'commute_home' => '到家',
+        'before_sleep' => '睡前',
+        _ => '现在',
+      };
+
+  Future<void> _syncUsage(
+    BuildContext context,
+    WidgetRef ref,
+    DayKey key,
+  ) async {
+    final service = ref.read(usageSyncServiceProvider);
+    if (!await service.hasAccess()) {
+      await service.openAccessSettings();
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('请在系统设置里开启使用情况访问权限')),
+        );
+      }
+      return;
+    }
+    await service.syncRecent();
+    ref.invalidate(habitOverviewProvider(key));
+    ref.invalidate(usageDayProvider(key));
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('使用数据已同步')),
+    );
+  }
+
+  Future<void> _configureEnvironment(
     BuildContext context,
     WidgetRef ref,
     String itemId,
-    bool done,
+    bool configured,
     DayKey key,
   ) async {
     try {
       await ref
           .read(habitRepositoryProvider)
-          .checkEnvironment(itemId, done: done);
+          .configureEnvironment(itemId, configured: configured);
       ref.invalidate(habitOverviewProvider(key));
     } catch (error) {
       final message = error is ApiException ? error.message : '保存失败';

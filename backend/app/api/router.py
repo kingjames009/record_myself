@@ -11,6 +11,7 @@ from app.api import (
     sessions,
     stats,
     summaries,
+    usage,
 )
 
 api_router = APIRouter()
@@ -22,5 +23,6 @@ api_router.include_router(entries.router)
 api_router.include_router(activities.router)
 api_router.include_router(plans.router)
 api_router.include_router(habits.router)
+api_router.include_router(usage.router)
 api_router.include_router(stats.router)
 api_router.include_router(summaries.router)

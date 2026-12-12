@@ -14,6 +14,9 @@ import '../data/plan_repository.dart';
 import '../data/settings_repository.dart';
 import '../data/summary_repository.dart';
 import '../data/token_store.dart';
+import '../data/usage_models.dart';
+import '../data/usage_repository.dart';
+import '../data/usage_sync_service.dart';
 
 final tokenStoreProvider = Provider<TokenStore>((ref) {
   throw UnimplementedError('tokenStoreProvider must be overridden');
@@ -56,6 +59,26 @@ final settingsRepositoryProvider = Provider<SettingsRepository>((ref) {
 
 final habitRepositoryProvider = Provider<HabitRepository>((ref) {
   return HttpHabitRepository(ref.watch(apiClientProvider));
+});
+
+final usageRepositoryProvider = Provider<UsageRepository>((ref) {
+  return HttpUsageRepository(ref.watch(apiClientProvider));
+});
+
+final usageSyncServiceProvider = Provider<UsageSyncService>((ref) {
+  return UsageSyncService(ref.watch(usageRepositoryProvider));
+});
+
+final usageDayProvider =
+    FutureProvider.autoDispose.family<UsageDay, DayKey>((ref, key) {
+  return ref.watch(usageRepositoryProvider).day(key.date);
+});
+
+final usageRangeProvider = FutureProvider.autoDispose
+    .family<UsageRange, ({DateTime start, DateTime end})>((ref, range) {
+  return ref
+      .watch(usageRepositoryProvider)
+      .range(range.start, range.end);
 });
 
 final habitOverviewProvider =

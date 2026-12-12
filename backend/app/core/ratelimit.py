@@ -33,6 +33,8 @@ def bucket_for(path: str) -> str | None:
         return "entries"
     if path.startswith("/api/v1/summaries"):
         return "summaries"
+    if path.startswith("/api/v1/usage"):
+        return "usage"
     return None
 
 
@@ -41,6 +43,8 @@ def limit_for(bucket: str, settings) -> int:
         return settings.rate_limit_auth_per_minute
     if bucket == "summaries":
         return settings.rate_limit_summaries_per_minute
+    if bucket == "usage":
+        return settings.rate_limit_usage_per_minute
     return settings.rate_limit_entries_per_minute
 
 

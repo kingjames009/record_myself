@@ -8,6 +8,7 @@ import 'features/auth/register_page.dart';
 import 'features/settings/settings_page.dart';
 import 'features/stats/stats_page.dart';
 import 'features/today/today_page.dart';
+import 'features/usage/usage_page.dart';
 
 /// Builds the app router.
 ///
@@ -32,6 +33,7 @@ GoRouter buildAppRouter({required bool signedIn, String? initialLocation}) {
         ),
       ),
       GoRoute(path: '/today', builder: (context, state) => const TodayPage()),
+      GoRoute(path: '/usage', builder: (context, state) => const UsagePage()),
       GoRoute(
         path: '/stats',
         // `?tab=day&date=yyyy-MM-dd` backs the Today page's backfill link

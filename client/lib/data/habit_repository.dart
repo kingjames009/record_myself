@@ -14,6 +14,7 @@ abstract class HabitRepository {
     required bool resisted,
   });
   Future<void> checkEnvironment(String itemId, {required bool done});
+  Future<void> configureEnvironment(String itemId, {required bool configured});
   Future<void> updateIdentity(String statement);
 }
 
@@ -60,6 +61,17 @@ class HttpHabitRepository implements HabitRepository {
     await _api.put(
       '/api/v1/habits/environment/$itemId',
       data: {'done': done},
+    );
+  }
+
+  @override
+  Future<void> configureEnvironment(
+    String itemId, {
+    required bool configured,
+  }) async {
+    await _api.put(
+      '/api/v1/habits/environment/$itemId/configure',
+      data: {'configured': configured},
     );
   }
 

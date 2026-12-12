@@ -47,7 +47,7 @@ class Activity(IdMixin, TimestampMixin, Base):
         CheckConstraint(
             "intensity IN ('low','medium','high','unknown')", name="ck_activities_intensity"
         ),
-        CheckConstraint("source IN ('ai','manual')", name="ck_activities_source"),
+        CheckConstraint("source IN ('ai','manual','habit')", name="ck_activities_source"),
         CheckConstraint(
             "behavior_kind <> 'did_not' OR duration_minutes IS NULL",
             name="ck_activities_not_done_has_no_duration",
@@ -81,6 +81,9 @@ class Activity(IdMixin, TimestampMixin, Base):
     entry_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), nullable=False, index=True)
     user_id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    habit_id: Mapped[uuid.UUID | None] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("habits.id", ondelete="SET NULL"), index=True
     )
     occurred_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     time_precision: Mapped[str] = mapped_column(

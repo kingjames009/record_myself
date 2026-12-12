@@ -22,6 +22,10 @@ class Habit(IdMixin, TimestampMixin, Base):
     __table_args__ = (
         CheckConstraint("kind IN ('good','bad')", name="ck_habits_kind"),
         CheckConstraint("char_length(name) BETWEEN 1 AND 60", name="ck_habits_name"),
+        CheckConstraint(
+            "scene IN ('work_block','lunch','commute_home','before_sleep','anytime')",
+            name="ck_habits_scene",
+        ),
     )
 
     user_id: Mapped[uuid.UUID] = mapped_column(
@@ -37,13 +41,21 @@ class Habit(IdMixin, TimestampMixin, Base):
     stack_after: Mapped[str | None] = mapped_column(String(120))
     mantra: Mapped[str | None] = mapped_column(String(120))
     active: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True, server_default="true")
+    scene: Mapped[str] = mapped_column(
+        String(24), nullable=False, default="anytime", server_default="anytime"
+    )
+    sort_order: Mapped[int] = mapped_column(Integer, nullable=False, default=0, server_default="0")
 
 
 class HabitLog(IdMixin, TimestampMixin, Base):
     __tablename__ = "habit_logs"
     __table_args__ = (
+        UniqueConstraint("habit_id", "log_date", name="uq_habit_logs_habit_date"),
         CheckConstraint(
             "status IN ('two_minute','continued','skipped')", name="ck_habit_logs_status"
+        ),
+        CheckConstraint(
+            "source IN ('manual','timer','widget','plan')", name="ck_habit_logs_source"
         ),
     )
 
@@ -62,6 +74,9 @@ class HabitLog(IdMixin, TimestampMixin, Base):
     log_date: Mapped[date] = mapped_column(Date, nullable=False, index=True)
     status: Mapped[str] = mapped_column(String(16), nullable=False)
     minutes: Mapped[int | None] = mapped_column(Integer)
+    source: Mapped[str] = mapped_column(
+        String(16), nullable=False, default="manual", server_default="manual"
+    )
 
 
 class UrgeLog(IdMixin, TimestampMixin, Base):
@@ -100,6 +115,7 @@ class EnvironmentItem(IdMixin, TimestampMixin, Base):
     label: Mapped[str] = mapped_column(String(120), nullable=False)
     sort_order: Mapped[int] = mapped_column(Integer, nullable=False, default=0, server_default="0")
     active: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True, server_default="true")
+    configured_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
 class EnvironmentCheck(IdMixin, TimestampMixin, Base):
@@ -122,3 +138,19 @@ class EnvironmentCheck(IdMixin, TimestampMixin, Base):
     )
     check_date: Mapped[date] = mapped_column(Date, nullable=False, index=True)
     done: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False, server_default="false")
+
+
+class EnvironmentReview(IdMixin, TimestampMixin, Base):
+    __tablename__ = "environment_reviews"
+    __table_args__ = (
+        UniqueConstraint("user_id", "week_start", name="uq_env_review_user_week"),
+    )
+
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False
+    )
+    week_start: Mapped[date] = mapped_column(Date, nullable=False)
+    item_id: Mapped[uuid.UUID | None] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("environment_items.id", ondelete="SET NULL")
+    )
+    note: Mapped[str | None] = mapped_column(String(120))

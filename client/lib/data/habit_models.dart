@@ -10,6 +10,8 @@ class HabitItem {
     this.mantra,
     this.todayStatus,
     this.todayMinutes,
+    this.scene = 'anytime',
+    this.sortOrder = 0,
   });
 
   final String id;
@@ -22,6 +24,8 @@ class HabitItem {
   final String? mantra;
   final String? todayStatus;
   final int? todayMinutes;
+  final String scene;
+  final int sortOrder;
 
   factory HabitItem.fromJson(Map<String, dynamic> json) => HabitItem(
         id: json['id'] as String,
@@ -34,6 +38,8 @@ class HabitItem {
         mantra: json['mantra'] as String?,
         todayStatus: json['today_status'] as String?,
         todayMinutes: (json['today_minutes'] as num?)?.toInt(),
+        scene: json['scene'] as String? ?? 'anytime',
+        sortOrder: (json['sort_order'] as num? ?? 0).toInt(),
       );
 }
 
@@ -42,17 +48,77 @@ class EnvironmentHabitItem {
     required this.id,
     required this.label,
     required this.done,
+    this.configured = false,
+    this.configuredAt,
   });
 
   final String id;
   final String label;
   final bool done;
+  final bool configured;
+  final DateTime? configuredAt;
 
   factory EnvironmentHabitItem.fromJson(Map<String, dynamic> json) =>
       EnvironmentHabitItem(
         id: json['id'] as String,
         label: json['label'] as String,
         done: json['done'] as bool? ?? false,
+        configured: json['configured'] as bool? ?? false,
+        configuredAt: json['configured_at'] == null
+            ? null
+            : DateTime.parse(json['configured_at'] as String),
+      );
+}
+
+class TodayUsage {
+  const TodayUsage({
+    this.synced = false,
+    this.shortVideoMinutes = 0,
+    this.unlockCount = 0,
+  });
+
+  final bool synced;
+  final int shortVideoMinutes;
+  final int unlockCount;
+
+  factory TodayUsage.fromJson(Map<String, dynamic> json) => TodayUsage(
+        synced: json['synced'] as bool? ?? false,
+        shortVideoMinutes: (json['short_video_minutes'] as num? ?? 0).toInt(),
+        unlockCount: (json['unlock_count'] as num? ?? 0).toInt(),
+      );
+}
+
+class VotesBreakdown {
+  const VotesBreakdown({
+    this.habits = 0,
+    this.urges = 0,
+    this.environment = 0,
+    this.plans = 0,
+  });
+
+  final int habits;
+  final int urges;
+  final int environment;
+  final int plans;
+
+  factory VotesBreakdown.fromJson(Map<String, dynamic> json) => VotesBreakdown(
+        habits: (json['habits'] as num? ?? 0).toInt(),
+        urges: (json['urges'] as num? ?? 0).toInt(),
+        environment: (json['environment'] as num? ?? 0).toInt(),
+        plans: (json['plans'] as num? ?? 0).toInt(),
+      );
+}
+
+class WeekReview {
+  const WeekReview({this.done = false, this.itemId, this.note});
+  final bool done;
+  final String? itemId;
+  final String? note;
+
+  factory WeekReview.fromJson(Map<String, dynamic> json) => WeekReview(
+        done: json['done'] as bool? ?? false,
+        itemId: json['item_id'] as String?,
+        note: json['note'] as String?,
       );
 }
 
@@ -66,6 +132,9 @@ class HabitOverview {
     required this.habits,
     required this.environment,
     this.identityStatement,
+    this.votesBreakdown = const VotesBreakdown(),
+    this.todayUsage = const TodayUsage(),
+    this.weekReview = const WeekReview(),
   });
 
   final DateTime date;
@@ -76,6 +145,9 @@ class HabitOverview {
   final int resistedCount;
   final List<HabitItem> habits;
   final List<EnvironmentHabitItem> environment;
+  final VotesBreakdown votesBreakdown;
+  final TodayUsage todayUsage;
+  final WeekReview weekReview;
 
   factory HabitOverview.fromJson(Map<String, dynamic> json) => HabitOverview(
         date: DateTime.parse(json['date'] as String),
@@ -91,6 +163,16 @@ class HabitOverview {
             .map((item) =>
                 EnvironmentHabitItem.fromJson(item as Map<String, dynamic>))
             .toList(),
+        votesBreakdown: json['votes_breakdown'] == null
+            ? const VotesBreakdown()
+            : VotesBreakdown.fromJson(
+                json['votes_breakdown'] as Map<String, dynamic>),
+        todayUsage: json['today_usage'] == null
+            ? const TodayUsage()
+            : TodayUsage.fromJson(json['today_usage'] as Map<String, dynamic>),
+        weekReview: json['week_review'] == null
+            ? const WeekReview()
+            : WeekReview.fromJson(json['week_review'] as Map<String, dynamic>),
       );
 }
 

@@ -24,7 +24,8 @@ class TodayPage extends ConsumerStatefulWidget {
   ConsumerState<TodayPage> createState() => _TodayPageState();
 }
 
-class _TodayPageState extends ConsumerState<TodayPage> {
+class _TodayPageState extends ConsumerState<TodayPage>
+    with WidgetsBindingObserver {
   /// The local day currently shown. It does not advance by itself while the
   /// page is open (spec §12); refresh and send roll it forward.
   late DateTime _date;
@@ -42,6 +43,25 @@ class _TodayPageState extends ConsumerState<TodayPage> {
   void initState() {
     super.initState();
     _date = _clockToday();
+    WidgetsBinding.instance.addObserver(this);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _syncUsage());
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) _syncUsage();
+  }
+
+  Future<void> _syncUsage() async {
+    if (!mounted) return;
+    try {
+      await ref.read(usageSyncServiceProvider).syncRecent();
+      if (!mounted) return;
+      ref.invalidate(habitOverviewProvider(_key));
+      ref.invalidate(usageDayProvider(_key));
+    } catch (_) {
+      // Sync failures are non-blocking; the card shows "今天还没同步".
+    }
   }
 
   DateTime _clockToday() =>
@@ -60,6 +80,7 @@ class _TodayPageState extends ConsumerState<TodayPage> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _scrollController.dispose();
     super.dispose();
   }
