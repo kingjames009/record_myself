@@ -9,16 +9,17 @@ from app.config import get_settings
 from app.models.activity import Activity
 from app.models.summary import Summary
 from app.models.user import User
+from app.services import habits as habit_service
 from app.services import plans as plan_service
 from app.services import stats
 from app.services.llm import JsonLlm, LlmError
 
-SUMMARY_PROMPT_VERSION = "m4-v3"
+SUMMARY_PROMPT_VERSION = "m4-v4"
 
 SYSTEM_PROMPT = """你是中文行为复盘助手。基于用户一个周期的活动数据，输出一段带固定分节的复盘，只输出 json：{"content":"..."}。
 content 必须按以下五节输出，每节以【标题】开头：
 【上期对照】上期复盘的建议/观察点；本期数据是否改善；没有上期复盘就写“上期没有复盘，本期建立基线”。
-【本期事实】时间去向、次数、时长、情绪；引用具体日期和时段。如果提供了计划数据，必须写明计划完成情况；没有计划就写“本期没有设置计划”。
+【本期事实】时间去向、次数、时长、情绪；引用具体日期和时段。如果提供了计划数据，必须写明计划完成情况；没有计划就写“本期没有设置计划”。如果提供了手机使用数据，必须对比“手机统计的短视频时长”和“用户自己记录的刷视频时长”，指出记录是否偏低；同时引用两分钟启动、冲动延迟和环境配置数据。
 【正负模式】正面：…；负面：…；各引用具体记录。如果出现“该做/想做”被“刷手机/刷视频”替代的情况，明确指出替代关系和触发场景；有计划数据时说明计划被什么替代。
 【建议】1. 触发场景：…；动作：…（10 分钟内能启动）；怎么衡量：…（1–3 条）。至少一条用「如果…就…」：如果卡住/想逃避，就…
 【下期观察】一个可量化的观察点。
@@ -226,12 +227,34 @@ async def generate_summary(
         )
         if plan_summary.top_blocker:
             plan_text += f"，最常见原因：{plan_summary.top_blocker}"
+    habit_summary = await habit_service.summary(
+        session,
+        user,
+        period_start,
+        _period_end_date(period_type, period_start),
+    )
+    if habit_summary.short_video_minutes == 0 and habit_summary.unlock_count == 0:
+        usage_text = "本期没有手机使用数据"
+    else:
+        usage_text = (
+            f"手机统计短视频 {habit_summary.short_video_minutes} 分钟，"
+            f"解锁 {habit_summary.unlock_count} 次；"
+            f"用户自己记录刷视频 {habit_summary.recorded_video_minutes} 分钟"
+        )
+    habit_text = (
+        f"两分钟启动 {habit_summary.two_minute_count} 次，"
+        f"冲动 {habit_summary.urge_count} 次（延迟 {habit_summary.resisted_count} 次），"
+        f"环境已配置 {habit_summary.environment_completed}/{habit_summary.environment_total}，"
+        f"身份票 {habit_summary.votes}"
+    )
     payload = (
         f"周期：{period_type}，起始：{period_start.isoformat()}\n"
         f"活动数：{len(activities)}，分类：{summary_data['categories']}\n"
         f"情绪均值：{summary_data['mood_average']}，自律：{summary_data['self_control_count']}，"
         f"未完成：{summary_data['missed_count']}\n"
         f"计划：{plan_text}\n"
+        f"手机使用：{usage_text}\n"
+        f"习惯：{habit_text}\n"
         f"上一周期：{previous_summary}\n"
         f"行为聚合：\n" + "\n".join(behavior_lines) + "\n"
         f"最近活动（按时间倒序，最多 30 条）：\n" + "\n".join(recent_lines) + "\n"

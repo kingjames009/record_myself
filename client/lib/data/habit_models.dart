@@ -185,6 +185,10 @@ class HabitSummary {
     this.resistedCount = 0,
     this.environmentCompleted = 0,
     this.environmentTotal = 0,
+    this.shortVideoMinutes = 0,
+    this.unlockCount = 0,
+    this.recordedVideoMinutes = 0,
+    this.planDoneCount = 0,
   });
 
   final String? identityStatement;
@@ -194,6 +198,10 @@ class HabitSummary {
   final int resistedCount;
   final int environmentCompleted;
   final int environmentTotal;
+  final int shortVideoMinutes;
+  final int unlockCount;
+  final int recordedVideoMinutes;
+  final int planDoneCount;
 
   factory HabitSummary.fromJson(Map<String, dynamic> json) => HabitSummary(
         identityStatement: json['identity_statement'] as String?,
@@ -204,5 +212,11 @@ class HabitSummary {
         environmentCompleted:
             (json['environment_completed'] as num? ?? 0).toInt(),
         environmentTotal: (json['environment_total'] as num? ?? 0).toInt(),
+        shortVideoMinutes:
+            (json['short_video_minutes'] as num? ?? 0).toInt(),
+        unlockCount: (json['unlock_count'] as num? ?? 0).toInt(),
+        recordedVideoMinutes:
+            (json['recorded_video_minutes'] as num? ?? 0).toInt(),
+        planDoneCount: (json['plan_done_count'] as num? ?? 0).toInt(),
       );
 }

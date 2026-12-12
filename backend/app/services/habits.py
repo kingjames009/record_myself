@@ -551,6 +551,22 @@ async def summary(session: AsyncSession, user: User, start: date, end: date) -> 
         )
     )
     usage_summary = await usage_service.range_summary(session, user, start, end)
+    recorded_rows = list(
+        await session.scalars(
+            select(Activity).where(
+                Activity.user_id == user.id,
+                Activity.deleted_at.is_(None),
+                Activity.behavior_kind == "did",
+                Activity.behavior_key == "刷视频",
+                Activity.occurred_at >= datetime.combine(
+                    start, time.min, tzinfo=ZoneInfo(user.timezone)
+                ),
+                Activity.occurred_at
+                <= datetime.combine(end, time.max, tzinfo=ZoneInfo(user.timezone)),
+            )
+        )
+    )
+    recorded_video = sum(item.duration_minutes or 0 for item in recorded_rows)
     two_minute = [
         log for log in logs if log.status in ("two_minute", "continued")
     ]
@@ -566,4 +582,5 @@ async def summary(session: AsyncSession, user: User, start: date, end: date) -> 
         short_video_minutes=usage_summary.total_short_video_minutes,
         unlock_count=usage_summary.total_unlock_count,
         plan_done_count=len(plans_done),
+        recorded_video_minutes=recorded_video,
     )

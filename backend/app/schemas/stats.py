@@ -6,6 +6,7 @@ from pydantic import BaseModel, Field
 
 from app.schemas.plan import DailyPlanOut, PlanSummary
 from app.schemas.habit import HabitSummary
+from app.schemas.usage import UsageDayOut
 
 
 class CategoryStat(BaseModel):
@@ -92,6 +93,7 @@ class DayStats(BaseModel):
     pending_entries: list[PendingEntry] = []
     plan: DailyPlanOut | None = None
     window: WindowStats | None = None
+    usage: UsageDayOut | None = None
 
 
 class DayBucket(BaseModel):

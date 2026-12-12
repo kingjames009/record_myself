@@ -169,7 +169,7 @@ async def test_old_summary_without_sections_falls_back(client: AsyncClient):
 
 
 def test_summary_prompt_is_five_sections():
-    assert summaries.SUMMARY_PROMPT_VERSION == "m4-v3"
+    assert summaries.SUMMARY_PROMPT_VERSION == "m4-v4"
     for title in ("【上期对照】", "【本期事实】", "【正负模式】", "【建议】", "【下期观察】"):
         assert title in summaries.SYSTEM_PROMPT
 
@@ -282,4 +282,5 @@ async def test_non_string_content_returns_502(client: AsyncClient, fake_llm):
     )
     assert resp.status_code == 502
     assert resp.json()["code"] == "SUMMARY_FAILED"
+
 

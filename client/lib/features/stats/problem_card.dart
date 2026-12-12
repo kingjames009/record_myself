@@ -84,13 +84,27 @@ class ProblemCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            '本期最该注意',
+            '本周事实',
             style: theme.textTheme.labelSmall?.copyWith(
               color: theme.colorScheme.onSurfaceVariant,
               letterSpacing: 0.5,
             ),
           ),
           const SizedBox(height: 6),
+          Text(
+            '本周投了 ${stats.habitSummary.votes} 票 · '
+            '两分钟启动 ${stats.habitSummary.twoMinuteCount} 次',
+            key: const Key('identityVotesLine'),
+            style: theme.textTheme.titleSmall?.copyWith(
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          if (stats.habitSummary.shortVideoMinutes > 0)
+            Text(
+              '手机统计短视频 ${stats.habitSummary.shortVideoMinutes} 分钟，'
+              '你记录 ${stats.habitSummary.recordedVideoMinutes} 分钟',
+              style: theme.textTheme.bodySmall,
+            ),
           Text(
             headline,
             key: const Key('problemHeadline'),

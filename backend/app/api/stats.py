@@ -23,6 +23,7 @@ from app.services import entries as entry_service
 from app.services import habits as habit_service
 from app.services import plans as plan_service
 from app.services import stats
+from app.services import usage as usage_service
 
 router = APIRouter(prefix="/stats", tags=["stats"])
 
@@ -69,6 +70,7 @@ async def day_stats(
     plan = await plan_service.get_plan(session, user, day)
     summary["plan"] = plan_service.to_out(plan) if plan else None
     summary["window"] = stats.day_window_stats(activities, user, day)
+    summary["usage"] = await usage_service.day_summary(session, user, day)
     return DayStats(**summary)
 
 

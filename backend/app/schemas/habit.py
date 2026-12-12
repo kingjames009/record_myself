@@ -121,3 +121,4 @@ class HabitSummary(BaseModel):
     short_video_minutes: int = 0
     unlock_count: int = 0
     plan_done_count: int = 0
+    recorded_video_minutes: int = 0
