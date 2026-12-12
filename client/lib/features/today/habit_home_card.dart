@@ -114,6 +114,11 @@ class HabitHomeCard extends ConsumerWidget {
               onPressed: () => context.go('/usage'),
               child: const Text('使用数据'),
             ),
+            TextButton(
+              key: const Key('openHabitsButton'),
+              onPressed: () => context.go('/habits'),
+              child: const Text('管理'),
+            ),
           ],
         ),
         const Divider(height: 18),

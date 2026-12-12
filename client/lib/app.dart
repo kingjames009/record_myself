@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'core/theme.dart';
 import 'features/auth/login_page.dart';
 import 'features/auth/register_page.dart';
+import 'features/habits/habits_page.dart';
 import 'features/settings/settings_page.dart';
 import 'features/stats/stats_page.dart';
 import 'features/today/today_page.dart';
@@ -33,6 +34,7 @@ GoRouter buildAppRouter({required bool signedIn, String? initialLocation}) {
         ),
       ),
       GoRoute(path: '/today', builder: (context, state) => const TodayPage()),
+      GoRoute(path: '/habits', builder: (context, state) => const HabitsPage()),
       GoRoute(path: '/usage', builder: (context, state) => const UsagePage()),
       GoRoute(
         path: '/stats',

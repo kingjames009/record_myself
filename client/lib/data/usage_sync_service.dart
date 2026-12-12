@@ -36,11 +36,13 @@ class UsageSyncService {
     try {
       final now = DateTime.now();
       final today = DateTime(now.year, now.month, now.day);
-      for (final offset in [0, 1]) {
-        final date = today.subtract(Duration(days: offset));
-        await _syncDay(date);
-      }
       final prefs = await SharedPreferences.getInstance();
+      final backfilled = prefs.getBool('usage_backfill_done') ?? false;
+      final days = backfilled ? 2 : 7;
+      for (var offset = 0; offset < days; offset++) {
+        await _syncDay(today.subtract(Duration(days: offset)));
+      }
+      await prefs.setBool('usage_backfill_done', true);
       await prefs.setString('usage_last_sync_at', now.toIso8601String());
       await prefs.remove('usage_last_sync_failed_at');
     } catch (_) {
